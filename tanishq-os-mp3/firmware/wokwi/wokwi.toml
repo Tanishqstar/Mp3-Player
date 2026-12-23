@@ -1,0 +1,10 @@
+# Wokwi CLI / VS Code Configuration Template
+# Live project: https://wokwi.com/projects/458733317848013825
+#
+# Before running locally, compile firmware/tanishq_os/tanishq_os.ino
+# and update the firmware/elf paths below to match your build output.
+
+[wokwi]
+version = 1
+firmware = "../tanishq_os/build/esp32.esp32.esp32/tanishq_os.ino.bin"
+elf = "../tanishq_os/build/esp32.esp32.esp32/tanishq_os.ino.elf"
