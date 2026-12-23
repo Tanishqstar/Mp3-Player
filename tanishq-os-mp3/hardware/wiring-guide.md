@@ -35,7 +35,7 @@ This document maps every connection derived directly from:
 | **Haptic Motor** *(LED in Wokwi)* | Signal / `A` | `GPIO 4` (`D4`) | `MOTOR_PIN` / `motor_led:A` | `OUTPUT` | 25 ms `HIGH` pulse on input (`triggerHaptic()`) |
 | **Haptic Motor** *(LED in Wokwi)* | `GND` / `C` | `GND` | `motor_led:C` (`GND.2`) | Ground | Use a transistor/MOSFET driver + flyback diode for a physical vibration motor |
 
-> **Button mapping note:** In `tanishq_os.ino` and `diagram.json`, the two side buttons on `GPIO 26` and `GPIO 27` are implemented as **Vol+** (`VOL_UP`) and **Vol-** (`VOL_DN`).
+> **Button mapping & enclosure placement note:** In `tanishq_os.ino` and `diagram.json`, the two buttons on `GPIO 26` and `GPIO 27` are implemented as **Vol+** (`VOL_UP`) and **Vol-** (`VOL_DN`). In the parametric Fusion 360 enclosure (`Mp3_Player.py`), there are **no front-face tactile buttons** — `Vol+`/`Vol-` are actuated by the front-edge (`-Y`) captive **`Volume_Bar_Locking`** (`18.0 × 4.2 mm` cap) and `Power / Sleep` by **`Power_Button_Locking`** (`5.2 mm` cap, `9.6 mm` internal flange).
 
 ---
 
@@ -67,7 +67,8 @@ From `#include` directives in `tanishq_os.ino`:
 ## Assembly & Safety Notes
 
 1. **Test in Wokwi first:** Verify UI navigation, encoder direction, volume overlay, and power/sleep behavior before soldering.
-2. **Drive the physical haptic motor safely:** In Wokwi, `motor_led` connects directly to `GPIO 4`. On real hardware, drive a vibration motor through a low-side NPN transistor or logic-level MOSFET with a flyback diode so you don't overload the ESP32 GPIO pin.
-3. **Keep a single common ground (`GND`)** across the ESP32, OLED, encoder, buttons, MicroSD module, haptic driver, and PCM5102A DAC to minimize audio noise.
-4. **Insulate exposed solder joints** with Kapton tape or heat-shrink tubing, especially around the **783048 Li-Po battery**.
-5. **Pre-flight continuity check:** Use a multimeter to confirm there are no shorts between `3V3`, `5V`/`VBUS`, `B+`, and `GND` before powering the build from the battery.
+2. **Test-fit captive button clearances:** Verify the internal flanges on `Power_Button_Locking` (`9.6 mm`) and `Volume_Bar_Locking` clear the front-right M2 corner screw boss and internal stop pockets inside `Top_Cover` before closing the shell — printing a quick test slice is recommended.
+3. **Drive the physical haptic motor safely:** In Wokwi, `motor_led` connects directly to `GPIO 4`. On real hardware, drive a vibration motor through a low-side NPN transistor or logic-level MOSFET with a flyback diode so you don't overload the ESP32 GPIO pin.
+4. **Keep a single common ground (`GND`)** across the ESP32, OLED, encoder, buttons, MicroSD module, haptic driver, and PCM5102A DAC to minimize audio noise.
+5. **Insulate exposed solder joints** with Kapton tape or heat-shrink tubing, especially around the **783048 Li-Po battery**.
+6. **Pre-flight continuity check:** Use a multimeter to confirm there are no shorts between `3V3`, `5V`/`VBUS`, `B+`, and `GND` before powering the build from the battery.

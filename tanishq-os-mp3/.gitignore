@@ -21,6 +21,15 @@ build/
 .wokwi/
 wokwi-cli.log
 
+# Fusion 360 temporary / backup files
+# Note: Exported CAD/mesh files under hardware/models/** (.step, .stl, .3mf, .f3d) stay tracked.
+*.f3d.bak
+*.f3z.bak
+*.tmp
+~$*
+*.lck
+.Fusion360/
+
 # macOS
 .DS_Store
 .AppleDouble
